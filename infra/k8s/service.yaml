@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: heuristic-ajay-c595f50f51-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: heuristic-ajay-c595f50f51
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

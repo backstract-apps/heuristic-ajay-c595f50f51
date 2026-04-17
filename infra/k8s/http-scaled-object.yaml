@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: heuristic-ajay-c595f50f51-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-1-backstractelb-7eab56-coll-03cb5ce0f2504ffaa900a7fc5282ba1d/ # e.g. /infallible-naveen-... heuristic-ajay-c595f50f51/
+  scaleTargetRef:
+    name: heuristic-ajay-c595f50f51-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: heuristic-ajay-c595f50f51-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
